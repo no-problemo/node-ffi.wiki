@@ -24,7 +24,7 @@ Bus error
 </code></pre>
 
 <b>Constructor</b>
-<pre><code>new Pointer(size);</code></pre> A new Pointer object will allocate <i>size</i> bytes. This is a essentially an opaque blob of memory. If <i>size</i> is 0, the object will be a null pointer.
+<pre>new Pointer(<i>size</i>);</pre> A new Pointer object will allocate <i>size</i> bytes. This is a essentially an opaque blob of memory. If <i>size</i> is 0, the object will be a null pointer.
 
 <b>Methods</b>
 
@@ -59,3 +59,124 @@ Bus error
 
 |_. Property |_. Description |
 | address | Returns a Number containing the memory address of the pointer |
+
+h3. The Library Class
+
+The primary API for node-ffi is through the Library class. It is used to specify a dynamic library to link as well as a list of functions that should be available for that library. After instantiation, the object will have a method for each library function specified in the constructor, which can be used to easily call the library code.
+
+<pre><code>var SQLite3 = new FFI.Library("libsqlite3", {
+    "sqlite3_open": [ "int32", [ "string", "pointer" ] ],
+    "sqlite3_close": [ "int32", [ "pointer" ] ],
+    "sqlite3_exec": [ "int32", [ "pointer", "string", "pointer", "pointer", "pointer" ] ],
+    "sqlite3_changes": [ "int32", [ "pointer" ]]
+});
+
+var dbReturnPtr = new FFI.Pointer(FFI.Bindings.POINTER_SIZE);
+SQLite3.sqlite3_open("test.sqlite3", dbReturnPtr);
+var dbHandle = dbReturnPtr.getPointer();
+</code></pre>
+
+<b>Constructor</b>
+<pre>new Library(<i>libraryFile</i>, { <i>functionSymbol</i>: [ <i>returnType</i>, [ <i>arg1Type</i>, <i>arg2Type</i>, ... ], ... ]);</pre> To construct a usable Library object, a libraryFile and at least one function must be defined in the specification.
+
+h3. Common Usage
+
+For the purposes of this explanation, we are going to use a fictitious interface specification for "libmylibrary." Here's the C interface we've seen in it's .h header file:
+
+<pre><code>double    do_some_number_fudging(double a, int b);
+myobj *   create_object();
+double    do_stuff_with_object(myobj *obj);
+void      use_string_with_object(myobj *obj, char *value);
+void      delete_object(myobj *obj);
+</code></pre>
+
+Our C code would be something like this:
+
+<pre><code>#include "mylibrary.h"
+int main()
+{
+    myobj *fun_object;
+    double res, fun;
+
+    res = do_some_number_fudging(1.5, 5);
+    fun_object = create_object();
+
+    if (fun_object == NULL) {
+      printf("Oh no! Couldn't create object!\n");
+      exit(2);
+    }
+
+    use_string_with_object(fun_object, "Hello World!");
+    fun = do_stuff_with_object(fun_object);
+    delete_object(fun_object);
+}
+</code></pre>
+
+The JavaScript code to wrap this library would be:
+
+<pre><code>var FFI = require("ffi");
+var MyLibrary = new FFI.Library("libmylibrary", {
+    "do_some_number_fudging": [ "double", [ "double", "int32" ] ],
+    "create_object": [ "pointer", [] ],
+    "do_stuff_with_object": [ "double", [ "pointer" ] ],
+    "use_string_with_object": [ "void", [ "pointer", "string" ] ],
+    "delete_object": [ "void", [ "pointer" ] ]
+});</code></pre>
+
+We could then use it from JavaScript:
+
+<pre><code>var res = MyLibrary.do_some_number_fudging(1.5, 5);
+var fun_object = MyLibrary.create_object();
+
+if (fun_object.isNull()) {
+      sys.puts("Oh no! Couldn't create object!\n");
+}
+else {
+    MyLibrary.use_string_with_object(fun_object, "Hello World!");
+    var fun = MyLibrary.do_stuff_with_object(fun_object);
+    MyLibrary.delete_object(fun_object);
+}
+</code></pre>
+
+h3. Output Parameters
+
+Sometimes C APIs will actually return things using parameters. Passing a pointer allows the called function to manipulate memory that has been passed to it.
+
+Let's imagine our fictitious library has an additional function:
+
+<pre><code>void manipulate_number(int *out_number);</code></pre>
+
+Notice that the <i>out_number</i> parameter is an int *, not an int. This means that we're only going to pass a pointer to a value (or passing by reference), not the actual value itself. In C, we'd do the following to call this method:
+
+<pre><code>int outNumber = 0;
+manipulate_number(&outNumber);</code></pre>
+
+The & (lvalue) operator extracts a pointer for the <i>outNumber</i> variable. How do we do this in JavaScript? Let's define the wrapper:
+
+<pre><code>var MyLibrary = new FFI.Library("libmylibrary", { ...,
+    "manipulate_number": [ "void", [ "pointer" ] ]
+});</code></pre>
+
+Note how we've actually defined this method as taking a "pointer" parameter, not an "int32" as we would if we were passing by reference. To call the method, we must first allocate space to store the output data using the Pointer class, then call the function with this Pointer object.
+
+<pre><code>var outNumber = new Pointer(4); // allocate a 4-byte (32-bit) chunk for the output data
+MyLibrary.manipulate_number(outNumber);
+var actualNumber = outNumber.getInt32();
+</code></pre>
+
+Once we've called the function, our value is now stored in the memory we've allocated in <i>outNumber</i>. To extract it, we have to read the 32-bit signed integer value into a JavaScript Number value.
+
+h3. Appendix: Type List
+
+|_. Name |_. C Type |_. Description |
+| void | void | Void, only valid for return type (returns nothing) |
+| byte | unsigned char | One byte, 8-bit unsigned integer |
+| int8 | char | One byte, 8-bit signed integer |
+| uint16 | unsigned short | Two byte, 16-bit unsigned integer |
+| int16 | short | Two byte, 16-bit signed integer |
+| uint32 | unsigned int | Four byte, 32-bit unsigned integer |
+| int32 | int | Four byte, 32-bit signed integer |
+| float | float | Four byte, 32-bit, single-precision floating point number |
+| double | double | Eight byte, 64-bit, double-precision floating point number |
+| string | char * | A variable-length, null-terminated string |
+| pointer | void *, ... | Any pointer |

@@ -192,8 +192,8 @@ h3. Appendix: Type List
 | int16 | short | Two byte, 16-bit signed integer |
 | uint32 | unsigned int | Four byte, 32-bit unsigned integer |
 | int32 | int | Four byte, 32-bit signed integer |
-| uint64 | unsigned int | Eight byte, 64-bit unsigned integer |
-| int64 | int | Eight byte, 64-bit signed integer |
+| uint64 | uint64_t | Eight byte, 64-bit unsigned integer |
+| int64 | int64_t | Eight byte, 64-bit signed integer |
 | float | float | Four byte, 32-bit, single-precision floating point number |
 | double | double | Eight byte, 64-bit, double-precision floating point number |
 | string | char * | A variable-length, null-terminated string |

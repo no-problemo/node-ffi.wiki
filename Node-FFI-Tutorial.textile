@@ -53,6 +53,8 @@ Bus error
 | getCString | [advance?] | Reads a variable-length null-terminated string and returns a String |
 | putCString | string, [advance?] | Writes a String as a null-terminated string |
 
+<i>NOTE:</i> If optional advance parameter is true, the pointer will be moved forward by the number of bytes read or written.
+
 <b>Properties</b>
 
 |_. Property |_. Description |

@@ -1,0 +1,59 @@
+h3. Overview
+
+node-ffi provides a powerful set of tools for interfacing with dynamic libraries using pure JavaScript in the Node.js environment. It can be used to build interface bindings for libraries without using any C++ code.
+
+h3. The Pointer Class
+
+Central to the node-ffi infrastructure is the Pointer class. While we try our best to hide the gory details of dealing with pointers, in many cases libraries use complex memory structures that require access to allocation and manipulation of raw memory. Pointer provides a way to allocate memory and manipulate raw data structures. A Pointer object is the representation of a process-wide memory address and has methods to read and write typed data from within JavaScript.
+
+<pre><code>var FFI = require("ffi");
+var ptr = new FFI.Pointer(1024);
+ptr.putCString("Hello World!");
+ptr.getCString(); // "Hello World!"
+</code></pre>
+
+The Pointer itself does not store anything, but simply refers to a memory address.
+
+<pre><code>ptr.address; // 8437760
+</code></pre>
+
+You can also perform unsafe operations that will crash the interpreter, so be careful!
+
+<pre><code>node> ptr.seek(9999999).getCString();
+Bus error
+</code></pre>
+
+<b>Constructor</b>
+<pre><code>new Pointer(size);</code></pre> A new Pointer object will allocate <i>size</i> bytes. This is a essentially an opaque blob of memory. If <i>size</i> is 0, the object will be a null pointer.
+
+<b>Methods</b>
+
+|_. Method |_. Params |_. Description |
+| seek | bytes | Returns a cloned pointer (not the allocated area!) advanced by <i>bytes</i> |
+| attach | object | Attaches to the passed <i>object</i> to prevent garbage collection |
+| isNull | | Returns true if this object is a NULL pointer |
+| getByte | [advance?] | Reads a one-byte (8-bit) unsigned integer and returns as a Number |
+| putByte | value, [advance?] | Writes a Number as a one-byte (8-bit) unsigned integer |
+| getInt8 | [advance?] | Reads a one-byte (8-bit) signed integer and returns as a Number |
+| putInt8 | value, [advance?] | Writes a Number as a one-byte (8-bit) signed integer |
+| getUInt16 | [advance?] | Reads a two-byte (16-bit) unsigned integer and returns as a Number |
+| putUInt16 | value, [advance?] | Writes a Number as two-byte (16-bit) unsigned integer |
+| getInt16 | [advance?] | Reads a two-byte (16-bit) signed integer and returns as a Number |
+| putInt16 | value, [advance?] | Writes a Number as a two-byte (16-bit) signed integer |
+| getUInt32 | [advance?] | Reads a four-byte (32-bit) unsigned integer and returns as a Number |
+| putUInt32 | value, [advance?] | Writes a Number as four-byte (32-bit) unsigned integer |
+| getInt32 | [advance?] | Reads a four-byte (32-bit) signed integer and returns as a Number |
+| putInt32 | value, [advance?] | Writes a Number as a four-byte (32-bit) signed integer |
+| getFloat | [advance?] | Reads a single-precision floating point value and returns as a Number |
+| putFloat | value, [advance?] | Writes a Number as a single-precision floating point value |
+| getDouble | [advance?] | Reads a double-precision floating point value and returns as a Number |
+| putDouble | value, [advance?] | Writes a Number as double-precision floating point value |
+| getPointer | [advance?] | Reads a pointer value and returns as a Pointer |
+| putPointer | pointer, [advance?] | Writes a Pointer object's address |
+| getCString | [advance?] | Reads a variable-length null-terminated string and returns a String |
+| putCString | string, [advance?] | Writes a String as a null-terminated string |
+
+<b>Properties</b>
+
+|_. Property |_. Description |
+| address | Returns a Number containing the memory address of the pointer |

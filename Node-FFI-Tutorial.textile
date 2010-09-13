@@ -44,6 +44,10 @@ Bus error
 | putUInt32 | value, [advance?] | Writes a Number as four-byte (32-bit) unsigned integer |
 | getInt32 | [advance?] | Reads a four-byte (32-bit) signed integer and returns as a Number |
 | putInt32 | value, [advance?] | Writes a Number as a four-byte (32-bit) signed integer |
+| getUInt32 | [advance?] | Reads a eight-byte (64-bit) unsigned integer and returns as a Number |
+| putUInt32 | value, [advance?] | Writes a Number as eight-byte (64-bit) unsigned integer |
+| getInt32 | [advance?] | Reads a eight-byte (64-bit) signed integer and returns as a Number |
+| putInt32 | value, [advance?] | Writes a Number as a eight-byte (64-bit) signed integer |
 | getFloat | [advance?] | Reads a single-precision floating point value and returns as a Number |
 | putFloat | value, [advance?] | Writes a Number as a single-precision floating point value |
 | getDouble | [advance?] | Reads a double-precision floating point value and returns as a Number |
@@ -188,6 +192,8 @@ h3. Appendix: Type List
 | int16 | short | Two byte, 16-bit signed integer |
 | uint32 | unsigned int | Four byte, 32-bit unsigned integer |
 | int32 | int | Four byte, 32-bit signed integer |
+| uint64 | unsigned int | Eight byte, 64-bit unsigned integer |
+| int64 | int | Eight byte, 64-bit signed integer |
 | float | float | Four byte, 32-bit, single-precision floating point number |
 | double | double | Eight byte, 64-bit, double-precision floating point number |
 | string | char * | A variable-length, null-terminated string |

@@ -44,10 +44,10 @@ Bus error
 | putUInt32 | value, [advance?] | Writes a Number as four-byte (32-bit) unsigned integer |
 | getInt32 | [advance?] | Reads a four-byte (32-bit) signed integer and returns as a Number |
 | putInt32 | value, [advance?] | Writes a Number as a four-byte (32-bit) signed integer |
-| getUInt32 | [advance?] | Reads a eight-byte (64-bit) unsigned integer and returns as a Number |
-| putUInt32 | value, [advance?] | Writes a Number as eight-byte (64-bit) unsigned integer |
-| getInt32 | [advance?] | Reads a eight-byte (64-bit) signed integer and returns as a Number |
-| putInt32 | value, [advance?] | Writes a Number as a eight-byte (64-bit) signed integer |
+| getUInt64 | [advance?] | Reads a eight-byte (64-bit) unsigned integer and returns as a Number |
+| putUInt64 | value, [advance?] | Writes a Number as eight-byte (64-bit) unsigned integer |
+| getInt64 | [advance?] | Reads a eight-byte (64-bit) signed integer and returns as a Number |
+| putInt64 | value, [advance?] | Writes a Number as a eight-byte (64-bit) signed integer |
 | getFloat | [advance?] | Reads a single-precision floating point value and returns as a Number |
 | putFloat | value, [advance?] | Writes a Number as a single-precision floating point value |
 | getDouble | [advance?] | Reads a double-precision floating point value and returns as a Number |

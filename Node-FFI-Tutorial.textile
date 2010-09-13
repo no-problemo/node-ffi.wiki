@@ -166,6 +166,20 @@ var actualNumber = outNumber.getInt32();
 
 Once we've called the function, our value is now stored in the memory we've allocated in <i>outNumber</i>. To extract it, we have to read the 32-bit signed integer value into a JavaScript Number value.
 
+h3. Async Library Calls
+
+node-ffi supports the ability to execute library calls in a different thread using the libeio library. To use the async support, you must mark a call as async when you instantiate it's Library, like so:
+
+<pre><code>var MyLibrary = new FFI.Library({ "mycall": [ "int32", [ "int32" ], { "async": true } ] });</code></pre>
+
+Now a call to the function returns a Node.js Promise instead of the result of the function. When the method returns, any callbacks added to the Promise are executed with the result of the function passed.
+
+<pre><code>
+MyLibrary.mycall(1234).addCallback(function(res) {
+   sys.puts("mycall returned " + res);
+});
+</code></pre>
+
 h3. Appendix: Type List
 
 |_. Name |_. C Type |_. Description |

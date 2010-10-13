@@ -176,9 +176,9 @@ node-ffi supports the ability to execute library calls in a different thread usi
 
 <pre><code>var MyLibrary = new FFI.Library({ "mycall": [ "int32", [ "int32" ], { "async": true } ] });</code></pre>
 
-Now a call to the function returns a Node.js Promise instead of the result of the function. When the method returns, any callbacks added to the Promise are executed with the result of the function passed.
+Now a call to the function returns a Node.js EventEmitter instead of the result of the function. When the method returns, the event "success" is emitted. A single argument is passed to the listeners that contains the result of the function call.
 
-<pre><code>MyLibrary.mycall(1234).addCallback(function(res) {
+<pre><code>MyLibrary.mycall(1234).on("success", function(res) {
    sys.puts("mycall returned " + res);
 });</code></pre>
 

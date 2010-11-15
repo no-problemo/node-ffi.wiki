@@ -155,7 +155,7 @@ We could then use it from JavaScript:
 var fun_object = MyLibrary.create_object();
 
 if (fun_object.isNull()) {
-      sys.puts("Oh no! Couldn't create object!\n");
+      console.log("Oh no! Couldn't create object!\n");
 }
 else {
     MyLibrary.use_string_with_object(fun_object, "Hello World!");
@@ -201,7 +201,7 @@ node-ffi supports the ability to execute library calls in a different thread usi
 Now a call to the function returns a Node.js EventEmitter instead of the result of the function. When the method returns, the event "success" is emitted. A single argument is passed to the listeners that contains the result of the function call.
 
 <pre><code>MyLibrary.mycall(1234).on("success", function(res) {
-   sys.puts("mycall returned " + res);
+   console.log("mycall returned " + res);
 });</code></pre>
 
 h3. Structs

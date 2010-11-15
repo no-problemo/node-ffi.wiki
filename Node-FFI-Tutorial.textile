@@ -204,6 +204,20 @@ Now a call to the function returns a Node.js EventEmitter instead of the result 
    sys.puts("mycall returned " + res);
 });</code></pre>
 
+h3. Structs
+
+To provide the ability to read and write C-style data structures, node-ffi provides the <b>FFI.Struct</b> function generator. It will return a constructor function that can be used to interact with C-style data structures. The <b>FFI.Struct</b> function takes a single parameter, which is an array of 2-member arrays ([type, name] tuples) that describe the structure. The returned function can be used to instantiate new structures for this type. Instances of the struct will have properties that read and write the data structure. Any instance of these acts like a "pointer" type when passed as an argument to a foreign function. Example for <code>gettimeofday</code>:
+
+<pre><code>var TimeVal = FFI.Struct([
+    ["long", "tv_sec"],
+    ["long", "tv_usec"]
+]);
+var MyLibrary = new FFI.Library(null, { "gettimeofday": [ "int", [ TimeVal, "pointer" ] ]});
+var tv = new TimeVal();
+lib.gettimeofday(tv, null);
+console.log("Seconds since epoch: " + tv.tv_sec);
+</code></pre>
+
 h3. Appendix: Type List
 
 |_. Name |_. C Type |_. Description |

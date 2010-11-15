@@ -32,8 +32,8 @@ Bus error
 | seek | bytes | Returns a cloned pointer (not the allocated area!) advanced by <i>bytes</i> |
 | attach | object | Attaches to the passed <i>object</i> to prevent garbage collection |
 | isNull | | Returns true if this object is a NULL pointer |
-| getByte | [advance?] | Reads a one-byte (8-bit) unsigned integer and returns as a Number |
-| putByte | value, [advance?] | Writes a Number as a one-byte (8-bit) unsigned integer |
+| getUInt8 | [advance?] | Reads a one-byte (8-bit) unsigned integer and returns as a Number |
+| putUInt8 | value, [advance?] | Writes a Number as a one-byte (8-bit) unsigned integer |
 | getInt8 | [advance?] | Reads a one-byte (8-bit) signed integer and returns as a Number |
 | putInt8 | value, [advance?] | Writes a Number as a one-byte (8-bit) signed integer |
 | getUInt16 | [advance?] | Reads a two-byte (16-bit) unsigned integer and returns as a Number |
@@ -56,6 +56,28 @@ Bus error
 | putPointer | pointer, [advance?] | Writes a Pointer object's address |
 | getCString | [advance?] | Reads a variable-length null-terminated string and returns a String |
 | putCString | string, [advance?] | Writes a String as a null-terminated string |
+| getByte | [advance?] | Reads an "unsigned char" and returns a Number |
+| putByte | value, [advance?] | Writes a Number as an "unsigned char" |
+| getUChar | [advance?] | Reads an "unsigned char" and returns as a Number |
+| putUChar | value, [advance?] | Writes a Numbes as an "unsigned char" |
+| getChar | [advance?] | Reads a "char" and returns as a Number |
+| putChar | value, [advance?] | Writes a Number as a "char" |
+| getUShort | [advance?] | Reads an "unsigned short" and returns as a Number |
+| putUShort | value, [advance?] | Writes a Number as an "unsigned short" |
+| getShort | [advance?] | Reads a "short" and returns as a Number |
+| putShort | value, [advance?] | Writes a Number as a "short" |
+| getUInt | [advance?] | Reads an "unsigned int" and returns as a Number |
+| putUInt | value, [advance?] | Writes a Number as an "unsigned int" |
+| getInt | [advance?] | Reads an "int" and returns as a Number |
+| putInt | value, [advance?] | Writes a Number as an "int" |
+| getULong | [advance?] | Reads an "unsinged long" and returns as a Number |
+| putULong | value, [advance?] | Writes a Number as an "unsigned long" |
+| getLong | [advance?] | Reads a "long" and returns as a Number |
+| putLong | value, [advance?] | Writes a Number as a "long" |
+| getULongLong | [advance?] | Reads an "unsigned long long" and returns as a Number |
+| putULongLong | value, [advance?] | Writes a Number as an "unsigned long long" |
+| getLongLong | [advance?] | Reads a "long long" and returns as a Number |
+| putLongLong | value, [advance?] | Writes a Number as a "long long" |
 
 <i>NOTE:</i> If optional advance parameter is true, the pointer will be moved forward by the number of bytes read or written.
 
@@ -186,15 +208,24 @@ h3. Appendix: Type List
 
 |_. Name |_. C Type |_. Description |
 | void | void | Void, only valid for return type (returns nothing) |
-| byte | unsigned char | One byte, 8-bit unsigned integer |
-| int8 | char | One byte, 8-bit signed integer |
-| uint16 | unsigned short | Two byte, 16-bit unsigned integer |
-| int16 | short | Two byte, 16-bit signed integer |
-| uint32 | unsigned int | Four byte, 32-bit unsigned integer |
-| int32 | int | Four byte, 32-bit signed integer |
+| uint8 | uint8_t | One byte, 8-bit unsigned integer |
+| int8 | int8_t | One byte, 8-bit signed integer |
+| uint16 | uint16_t | Two byte, 16-bit unsigned integer |
+| int16 | int16_t | Two byte, 16-bit signed integer |
+| uint32 | uint32_t | Four byte, 32-bit unsigned integer |
+| int32 | int32_t | Four byte, 32-bit signed integer |
 | uint64 | uint64_t | Eight byte, 64-bit unsigned integer |
 | int64 | int64_t | Eight byte, 64-bit signed integer |
 | float | float | Four byte, 32-bit, single-precision floating point number |
 | double | double | Eight byte, 64-bit, double-precision floating point number |
 | string | char * | A variable-length, null-terminated string |
+| byte | unsigned char | A C-type derived at compile time |
+| uchar | unsigned char | A C-type derived at compile time |
+| char | char | A C-type derived at compile time |
+| ushort | unsigned short | A C-type derived at compile time |
+| short | short | A C-type derived at compile time |
+| ulong | unsigned long | A C-type derived at compile time |
+| long | long | A C-type derived at compile time |
+| ulonglong | unsigned long long | A C-type derived at compile time |
+| longlong | long long | A C-type derived at compile time |
 | pointer | void *, ... | Any pointer |

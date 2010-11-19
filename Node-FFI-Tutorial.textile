@@ -44,10 +44,10 @@ Bus error
 | putUInt32 | value, [advance?] | Writes a Number as four-byte (32-bit) unsigned integer |
 | getInt32 | [advance?] | Reads a four-byte (32-bit) signed integer and returns as a Number |
 | putInt32 | value, [advance?] | Writes a Number as a four-byte (32-bit) signed integer |
-| getUInt64 | [advance?] | Reads a eight-byte (64-bit) unsigned integer and returns as a Number |
-| putUInt64 | value, [advance?] | Writes a Number as eight-byte (64-bit) unsigned integer |
-| getInt64 | [advance?] | Reads a eight-byte (64-bit) signed integer and returns as a Number |
-| putInt64 | value, [advance?] | Writes a Number as a eight-byte (64-bit) signed integer |
+| getUInt64 | [advance?] | Reads a eight-byte (64-bit) unsigned integer and returns as a String |
+| putUInt64 | value, [advance?] | Writes a Number or String as eight-byte (64-bit) unsigned integer |
+| getInt64 | [advance?] | Reads a eight-byte (64-bit) signed integer and returns as a String |
+| putInt64 | value, [advance?] | Writes a Number or String as a eight-byte (64-bit) signed integer |
 | getFloat | [advance?] | Reads a single-precision floating point value and returns as a Number |
 | putFloat | value, [advance?] | Writes a Number as a single-precision floating point value |
 | getDouble | [advance?] | Reads a double-precision floating point value and returns as a Number |
@@ -70,14 +70,15 @@ Bus error
 | putUInt | value, [advance?] | Writes a Number as an "unsigned int" |
 | getInt | [advance?] | Reads an "int" and returns as a Number |
 | putInt | value, [advance?] | Writes a Number as an "int" |
-| getULong | [advance?] | Reads an "unsinged long" and returns as a Number |
+| getULong | [advance?] | Reads an "unsinged long" and returns as a String if it's 64-bit, Number if it's 32-bit |
 | putULong | value, [advance?] | Writes a Number as an "unsigned long" |
-| getLong | [advance?] | Reads a "long" and returns as a Number |
+| getLong | [advance?] | Reads a "long" and returns as a String it it's 64-bit, Number if it's 32-bit |
 | putLong | value, [advance?] | Writes a Number as a "long" |
-| getULongLong | [advance?] | Reads an "unsigned long long" and returns as a Number |
+| getULongLong | [advance?] | Reads an "unsigned long long" and returns as a String |
 | putULongLong | value, [advance?] | Writes a Number as an "unsigned long long" |
-| getLongLong | [advance?] | Reads a "long long" and returns as a Number |
+| getLongLong | [advance?] | Reads a "long long" and returns as a String |
 | putLongLong | value, [advance?] | Writes a Number as a "long long" |
+| getSizeT | [advance?] | Reads a size_t and returns as a String if it's 64-bit, Number if it's 32-bit |
 
 <i>NOTE:</i> If optional advance parameter is true, the pointer will be moved forward by the number of bytes read or written.
 
@@ -243,3 +244,4 @@ h3. Appendix: Type List
 | ulonglong | unsigned long long | A C-type derived at compile time |
 | longlong | long long | A C-type derived at compile time |
 | pointer | void *, ... | Any pointer |
+| size_t | size_t | A C-type derived at compile time |

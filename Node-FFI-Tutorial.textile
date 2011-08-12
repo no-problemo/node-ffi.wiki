@@ -222,6 +222,7 @@ console.log("Seconds since epoch: " + tv.tv_sec);
 </code></pre>
 
 <a name="type-list"></a>
+
 h3. Appendix: Type List
 
 |_. Name |_. C Type |_. Description |

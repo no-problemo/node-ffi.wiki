@@ -6,16 +6,18 @@ h3. The Pointer Class
 
 Central to the node-ffi infrastructure is the Pointer class. While we try our best to hide the gory details of dealing with pointers, in many cases libraries use complex memory structures that require access to allocation and manipulation of raw memory. Pointer provides a way to allocate memory and manipulate raw data structures. A Pointer object is the representation of a process-wide memory address and has methods to read and write typed data from within JavaScript.
 
-<pre><code>var FFI = require("ffi");
+``` js
+var FFI = require("ffi");
 var ptr = new FFI.Pointer(1024);
 ptr.putCString("Hello World!");
 ptr.getCString(); // "Hello World!"
-</code></pre>
+```
 
 The Pointer itself does not store anything, but simply refers to a memory address.
 
-<pre><code>ptr.address; // 8437760
-</code></pre>
+``` js
+ptr.address; // 8437760
+```
 
 You can also perform unsafe operations that will crash the interpreter, so be careful!
 

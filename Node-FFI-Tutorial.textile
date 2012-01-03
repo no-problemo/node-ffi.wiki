@@ -242,7 +242,7 @@ h3. Appendix: Type List
 | ushort | unsigned short | A C-type derived at compile time |
 | short | short | A C-type derived at compile time |
 | uint | unsigned int | A C-type derived at compile time |
-| sint | int | A C-type derived at compile time |
+| int | int | A C-type derived at compile time |
 | ulong | unsigned long | A C-type derived at compile time |
 | long | long | A C-type derived at compile time |
 | ulonglong | unsigned long long | A C-type derived at compile time |

@@ -22,6 +22,23 @@ abs(-1)   // ← 1
 abs(-123) // ← 123
 ```
 
+#### String-name specifiers
+
+`ref` supports String shorthands for these types. So `"int"` gets coerced into `ref.types.int`.
+
+#### The "pointer" type
+
+The old `"pointer"` type should not be used anymore! This is because "pointer" is ambiguous, and node-ffi has no idea what the pointer represents. Instead, pass in an explicit "reference" type.
+
+So if you had a function that accepts an `int *` type, then you can create an appropriate "type" for that by invoking: 
+
+``` js
+var intPtr = ref.refType(ref.types.int)
+
+// and now you can pass in the "int *" type to ForeignFunction, Library, or Callback
+var func = ffi.ForeignFunction(funcPtr, 'void', [ intPtr ])
+```
+
 ## Async FFI'd Functions
 
 The API for invoking asynchronous ForeignFunction instances has changed. Previously, you'd have to specify whether a ForeignFunction instance was `"async"` during instantiation, but now you can decide at call-time. The "regular" function invokation (i.e. `func()`) is the "sync" version, and calling `func.async()` with a callback function is the "async" version.
@@ -37,12 +54,12 @@ func(-5).on('success', function (res) {
 })
 ```
 
-### Now:
+#### Now:
 
 ``` js
 var func = ffi.ForeignFunction(funcPtr, 'int', [ 'int' ]) // no need to specify "async" here...
-func(-5) // "sync" version
-func.async(-5, function (err, res) {
+func(-5)  // "sync" version
+func.async(-5, function (err, res) {  // "async" version
   if (err) throw err
   console.log('result:', res)
 })

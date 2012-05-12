@@ -53,7 +53,7 @@ var func = ffi.ForeignFunction(funcPtr, charPtr, [])
 var rtn = func()
 rtn.readCString()
 
-// this is important for C functions that require you to free() the buffer when you are done
+// this is important for C functions that require you to free() the string manually
 free(rtn)
 ```
 

@@ -48,10 +48,10 @@ var func = ffi.ForeignFunction(funcPtr, 'void', [ intPtr ])
 
 #### The "string" type
 
-The old `"string"` type specifier stil works, but is discouraged from being used. The _"preferred"_ way to specify string arg or return types is with a proper `char *` type, like so:
+The old `"string"` type specifier still works, but is discouraged from being used. The _"preferred"_ way to specify a string arg or return type is with a proper `char *` type, like so:
 
 ``` js
-vart charPtr = ref.refType(ref.types.char)
+var charPtr = ref.refType(ref.types.char)
 
 // create an FFI'd function that takes 0 arguments and returns a `char *` that is a C String
 var func = ffi.ForeignFunction(funcPtr, charPtr, [])

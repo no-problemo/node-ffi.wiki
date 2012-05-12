@@ -39,6 +39,24 @@ var intPtr = ref.refType(ref.types.int)
 var func = ffi.ForeignFunction(funcPtr, 'void', [ intPtr ])
 ```
 
+#### The "string" type
+
+The old `"string"` type specifier stil works, but is discouraged from being used. The _"preferred"_ way to specify string arg or return types is with a proper `char *` type, like so:
+
+``` js
+vart charPtr = ref.refType(ref.types.char)
+
+// create an FFI'd function that takes 0 arguments and returns a `char *` that is a C String
+var func = ffi.ForeignFunction(funcPtr, charPtr, [])
+
+// then you can read the C String from the returned Buffer when invoked
+var rtn = func()
+rtn.readCString()
+
+// this is important for C functions that require you to free() the buffer when you are done
+free(rtn)
+```
+
 ## Async FFI'd Functions
 
 The API for invoking asynchronous ForeignFunction instances has changed. Previously, you'd have to specify whether a ForeignFunction instance was `"async"` during instantiation, but now you can decide at call-time. The "regular" function invokation (i.e. `func()`) is the "sync" version, and calling `func.async()` with a callback function is the "async" version.

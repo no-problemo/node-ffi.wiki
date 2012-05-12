@@ -1,6 +1,13 @@
 Most of the API's in `node-ffi` changed in `v1.x` to be more concise.
 
+## The "Pointer" class is GONE!
+
 The main change is that the old `Pointer` class has been completely removed, in favor of using official Node `Buffer` objects _everywhere_. The `Pointer` class had some additional functionality over vanilla Buffers, so [`ref`](https://github.com/TooTallNate/ref) was written to iron out those differences.
+
+So anywhere where you have `ffi.Pointer` in your code, that will need to be changed to use vanilla Buffers. Read up on these subjects if you are not familiar with them:
+
+ * [Node.js `Buffer` API Docs](http://nodejs.org/api/buffer.html)
+ * [`ref` Buffer extensions](https://github.com/TooTallNate/ref#additions-to-bufferprototype)
 
 ## The "type" system
 
@@ -24,7 +31,7 @@ abs(-123) // ← 123
 
 #### String-name specifiers
 
-`ref` supports String shorthands for these types. So `"int"` gets coerced into `ref.types.int`.
+`ref` supports String shorthands for these types. So `"int"` gets coerced into `ref.types.int`. This is mostly for convenience and backwards compatibility with old node-ffi apps/modules.
 
 #### The "pointer" type
 

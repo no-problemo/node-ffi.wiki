@@ -1,2 +1,2 @@
-[[node-ffi Tutorial]] - The current bits of documentation for node-ffi.
-[[API Changes from v0.x to v1.x]]
+* [[node-ffi Tutorial]] - The current bits of documentation for node-ffi.
+* [[API Changes from v0.x to v1.x]] - Tutorial of changes for if you were using the old node-ffi.

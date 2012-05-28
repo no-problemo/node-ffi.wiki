@@ -1,5 +1,9 @@
 Most of the API's in `node-ffi` changed in `v1.x` to be more concise.
 
+## Package on npm has been renamed
+
+On npm, `node-ffi` is now published as simply `ffi`, to comply with the convention. This works out well because it's part of "opting in" to the node-ffi v1.0 API.
+
 ## The "Pointer" class is GONE!
 
 The main change is that the old `Pointer` class has been completely removed, in favor of using official Node `Buffer` objects _everywhere_. The `Pointer` class had some additional functionality over vanilla Buffers, so [`ref`](https://github.com/TooTallNate/ref) was written to iron out those differences.

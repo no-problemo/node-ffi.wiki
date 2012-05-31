@@ -94,4 +94,20 @@ func.async(-5, function (err, res) {  // "async" version
 })
 ```
 
+## FFI'd vararg functions (like `printf`)
+
+There's a new function called `VariadicForeignFunction` which doesn't return a `ForeignFunction` function, but rather a "function generator" that returns `ForeignFunction` instances when invoked. The API for it looks like:
+
+``` js
+var printfPointer = ffi.DynamicLibrary().get('printf')
+var printfGen = ffi.VariadicForeignFunction(printfPointer, 'void', [ 'string' ])
+
+// invoke!
+printfGen()('Hello World!')
+```
+
+So you invoke `VariadicForeignFunction` with the same arguments as you usually would, leaving out the `...` arguments (i.e. you only define the "fixed" arguments). What's returned is a "function generator", that you invoke with the "types" that are about to be passed for the varargs section. If there's no additional args being passed for the varargs section, then you invoke the generator with no arguments. After that you invoke the returned `ForeignFunction` instance with the actual arguments.
+
+The "function generator" keeps track of caching the `ForeignFunction` instances in between subsequent calls with the same vararg types, so there's a good connivence there.
+
 More coming soon!

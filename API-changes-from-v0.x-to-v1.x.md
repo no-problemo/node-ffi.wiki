@@ -50,10 +50,6 @@ var intPtr = ref.refType(ref.types.int)
 var func = ffi.ForeignFunction(funcPtr, 'void', [ intPtr ])
 ```
 
-#### The "string" type
-
-The old `"string"` type specifier still works, but is discouraged from being used. The _"preferred"_ way to specify a string arg or return type is with a proper `char *` type, like so:
-
 ``` js
 var charPtr = ref.refType(ref.types.char)
 

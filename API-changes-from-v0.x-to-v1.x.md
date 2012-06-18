@@ -19,7 +19,7 @@ So anywhere where you have `ffi.Pointer` in your code, that will need to be chan
 
 ``` js
 var ref = require('ref')
-var ffi = require('node-ffi')
+var ffi = require('ffi')
 
 // the "int" type
 var int = ref.types.int

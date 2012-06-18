@@ -2,7 +2,7 @@ Most of the API's in `node-ffi` changed in `v1.x` to be more concise.
 
 ## Package on npm has been renamed
 
-On npm, `node-ffi` is now published as simply `ffi`, to comply with the convention. This works out well because it's part of "opting in" to the node-ffi v1.0 API.
+On npm, `node-ffi` is now published as simply `ffi`, to comply with npm's package naming conventions. This works out well because it becomes part of "opting in" to the node-ffi v1.0 API.
 
 ## The "Pointer" class is GONE!
 

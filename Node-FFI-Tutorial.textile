@@ -108,7 +108,7 @@ var dbHandle = dbReturnPtr.getPointer();
 
 h3. Common Usage
 
-For the purposes of this explanation, we are going to use a fictitious interface specification for "libmylibrary." Here's the C interface we've seen in it's .h header file:
+For the purposes of this explanation, we are going to use a fictitious interface specification for "libmylibrary." Here's the C interface we've seen in its .h header file:
 
 <pre><code>double    do_some_number_fudging(double a, int b);
 myobj *   create_object();
@@ -186,7 +186,7 @@ The & (lvalue) operator extracts a pointer for the <i>outNumber</i> variable. Ho
 
 Note how we've actually defined this method as taking a "pointer" parameter, not an "int32" as we would if we were passing by reference. To call the method, we must first allocate space to store the output data using the Pointer class, then call the function with this Pointer object.
 
-<pre><code>var outNumber = new Pointer(4); // allocate a 4-byte (32-bit) chunk for the output data
+<pre><code>var outNumber = new FFI.Pointer(4); // allocate a 4-byte (32-bit) chunk for the output data
 MyLibrary.manipulate_number(outNumber);
 var actualNumber = outNumber.getInt32();
 </code></pre>

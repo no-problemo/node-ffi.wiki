@@ -41,7 +41,7 @@ abs(-123) // ← 123
 
 The old `"pointer"` type should not be used anymore! This is because "pointer" is ambiguous, and node-ffi has no idea what the pointer represents. Instead, pass in an explicit "reference" type.
 
-So if you had a function that accepts an `int *` type, then you can create an appropriate "type" for that by invoking: 
+So if you had a function that accepts an `int *` type, then you can create an appropriate "type" for that by invoking the `ref.refType()` function: 
 
 ``` js
 var intPtr = ref.refType(ref.types.int)

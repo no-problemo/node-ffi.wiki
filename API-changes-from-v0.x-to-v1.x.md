@@ -11,7 +11,7 @@ The main change is that the old `Pointer` class has been completely removed, in 
 So anywhere where you have `ffi.Pointer` in your code, that will need to be changed to use vanilla Buffers. Read up on these subjects if you are not familiar with them:
 
  * [Node.js `Buffer` API Docs](http://nodejs.org/api/buffer.html)
- * [`ref` Buffer extensions](https://github.com/TooTallNate/ref#additions-to-bufferprototype)
+ * [`ref` Docs](http://tootallnate.github.com/ref)
 
 ## The "type" system
 

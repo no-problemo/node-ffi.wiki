@@ -149,7 +149,7 @@ Once we've called the function, our value is now stored in the memory we've allo
 
 ``` js
 var libmylibrary = ffi.Library('libmylibrary', {
-  'mycall": [ 'int', [ 'int' ] ]
+  'mycall': [ 'int', [ 'int' ] ]
 });
 
 libmylibrary.mycall.async(1234, function (err, res) {});

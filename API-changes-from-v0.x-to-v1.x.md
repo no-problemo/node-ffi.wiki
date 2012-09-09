@@ -93,5 +93,3 @@ printfGen('string')('This is a string: %s\n', 'hello')
 So you invoke `VariadicForeignFunction` with the same arguments as you usually would, leaving out the `...` arguments (i.e. you only define the "fixed" arguments). What's returned is a "function generator", that you invoke with the "types" that are about to be passed for the varargs section. If there's no additional args being passed for the varargs section, then you invoke the generator with no arguments. After that you invoke the returned `ForeignFunction` instance with the actual arguments.
 
 The "function generator" keeps track of caching the `ForeignFunction` instances in between subsequent calls with the same vararg types, so there's a good convenience there.
-
-More coming soon!

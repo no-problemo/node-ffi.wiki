@@ -133,7 +133,7 @@ var libmylibrary = ffi.Library('libmylibrary', { ...,
 });
 ```
 
-Note how we've actually defined this method as taking a `int *` parameter, not an `int` as we would if we were passing by reference. To call the method, we must first allocate space to store the output data using the `ref.alloc()` function, then call the function with the returned `Buffer` instance.
+Note how we've actually defined this method as taking a `int *` parameter, not an `int` as we would if we were passing by value. To call the method, we must first allocate space to store the output data using the `ref.alloc()` function, then call the function with the returned `Buffer` instance.
 
 ``` js
 var outNumber = ref.alloc('int'); // allocate a 4-byte (32-bit) chunk for the output data

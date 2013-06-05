@@ -2,9 +2,9 @@
 
 `node-ffi` provides a powerful set of tools for interfacing with dynamic libraries using pure JavaScript in the Node.js environment. It can be used to build interface bindings for libraries without using any C++ code.
 
-### The `ref` module
+### The [`ref`][ref] module
 
-Central to the node-ffi infrastructure is the `ref` module, which extends node's built-in `Buffer` class with some useful native extensions that make them act more like "pointers". While we try our best to hide the gory details of dealing with pointers, in many cases libraries use complex memory structures that require access to allocation and manipulation of raw memory. See its documentation for more details about working with "pointers".
+Central to the node-ffi infrastructure is the [`ref`][ref] module, which extends node's built-in `Buffer` class with some useful native extensions that make them act more like "pointers". While we try our best to hide the gory details of dealing with pointers, in many cases libraries use complex memory structures that require access to allocation and manipulation of raw memory. See its documentation for more details about working with "pointers".
 
 ### The `Library` function
 
@@ -184,3 +184,6 @@ var tv = new TimeVal();
 lib.gettimeofday(tv.ref(), null);
 console.log("Seconds since epoch: " + tv.tv_sec);
 ```
+
+
+[ref]: https://github.com/TooTallNate/ref

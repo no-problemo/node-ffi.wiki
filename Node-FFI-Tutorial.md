@@ -18,7 +18,7 @@ var ffi = require('ffi');
 var sqlite3 = ref.types.void; // we don't know what the layout of "sqlite3" looks like
 var sqlite3Ptr = ref.refType(sqlite3);
 var sqlite3PtrPtr = ref.refType(sqlite3Ptr);
-var stringPtr = ref.refType(ref.types.Utf8String);
+var stringPtr = ref.refType(ref.types.CString);
 
 // binding to a few "libsqlite3" functions...
 var libsqlite3 = ffi.Library('libsqlite3', {

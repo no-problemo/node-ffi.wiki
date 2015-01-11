@@ -170,7 +170,7 @@ To provide the ability to read and write C-style data structures, `node-ffi` is 
 
 ``` js
 var ref = require('ref');
-var ffi = require('ffi');
+var FFI = require('ffi');
 var Struct = require('ref-struct');
 
 var TimeVal = Struct({

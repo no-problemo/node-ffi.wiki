@@ -77,6 +77,7 @@ int main()
 The JavaScript code to wrap this library would be:
 
 ``` js
+var ref = require("ref");
 var ffi = require("ffi");
 
 // typedefs

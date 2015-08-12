@@ -159,7 +159,7 @@ libmylibrary.mycall.async(1234, function (err, res) {});
 Now a call to the function runs on the thread pool and invokes the supplied callback function when completed. Following the node convention, an `err` argument is passed to the callback first, followed by the `res` containing the result of the function call.
 
 ``` js
-libmylibrary.mycall(1234, function (err, res) {
+libmylibrary.mycall.async(1234, function (err, res) {
   if (err) throw err;
   console.log("mycall returned " + res);
 });
